@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #020617;
+  --bg-secondary: #0f172a;
+  --accent-electric: 77 241 255;
+  --accent-lilac: 196 181 253;
+  --accent-sunset: 248 113 113;
+  --surface: rgba(15, 23, 42, 0.72);
+  --surface-soft: rgba(30, 41, 59, 0.45);
+  --grid-color: rgba(148, 163, 184, 0.08);
+  --glow-strength: 0.65;
+}
+
+html {
+  background-color: var(--bg-primary);
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, rgba(var(--accent-electric), 0.08), transparent 45%),
+    radial-gradient(circle at 20% 20%, rgba(var(--accent-lilac), 0.12), transparent 30%),
+    linear-gradient(160deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+  color: rgb(226 232 240 / 0.92);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  text-rendering: optimizeLegibility;
+  line-height: 1.6;
+  overscroll-behavior-y: none;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+  opacity: 0.7;
+  mix-blend-mode: soft-light;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 80% 20%, rgba(var(--accent-electric), 0.18), transparent 50%),
+    radial-gradient(circle at 15% 85%, rgba(var(--accent-sunset), 0.16), transparent 55%);
+  filter: blur(40px);
+  opacity: var(--glow-strength);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-image: linear-gradient(
+    180deg,
+    rgba(var(--accent-electric), 0.7),
+    rgba(var(--accent-lilac), 0.6)
+  );
+  border-radius: 999px;
+}
+
+a {
+  color: inherit;
+}
+
+.skip-link {
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 40px rgba(15, 118, 110, 0.4);
+}
+
+section {
+  scroll-margin-top: 96px;
+}
